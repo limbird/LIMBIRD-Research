@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env*
+*.log
+*.pdf
+*.txt
+!requirements.txt
+*.csv
+!samples/portfolio.csv
+*.json
+uploads/
+reports/
+private/
+.DS_Store

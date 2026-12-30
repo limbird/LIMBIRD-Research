@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!app.py
+!agents.py
+!sources.py
+!research_mcp.py
+!static/
+!static/**
+!samples/
+!samples/portfolio.csv
+!mcp_tools.py
+!assets.py
