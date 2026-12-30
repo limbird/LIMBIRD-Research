@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIMBIRD Research 1.1</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:,">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 40 40" width="37" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#125c50"/><path fill="#bdf6df" d="M7 10l14 6L34 7 23 27z"/><path fill="white" d="M8 18l10 5 4 8z"/></svg>LIMBIRD <span>Research</span></div>
+ <small id="env">Research workspace</small>
+</div></header>
+<main class="wrap">
+<div class="intro"><div class="eyebrow">RESEARCH WORKSPACE</div>
+<h1>Start an investigation</h1>
+<p>Choose a source, ask a question and review the evidence behind your report.</p></div>
+<div class="grid">
+<form id="form">
+<fieldset id="inputs" disabled>
+<legend>Data source</legend>
+<div class="segments">
+<label><input type="radio" name="mode" value="demo" checked><span>Sample data</span></label>
+<label id="filetab"><input type="radio" name="mode" value="file"><span>Upload file</span></label>
+<label><input type="radio" name="mode" value="papers"><span>Crossref</span></label>
+</div>
+<input type="file" id="upload" accept=".csv,.pdf,.txt" hidden>
+<p class="hint" id="hint"></p>
+<label for="question">Research question</label>
+<textarea id="question" name="question" rows="3" required maxlength="350" minlength="3"></textarea>
+<div class="line"><label for="engine">Analysis mode</label><span class="hint" id="badge"></span></div>
+<select name="engine" id="engine"><option value="quick">Quick · Rules and calculations</option><option value="ai">AI · Local Ollama</option></select>
+<p id="explain" class="hint"></p>
+<button type="submit" id="go">Run research <span aria-hidden="true">→</span></button>
+</fieldset>
+</form>
+<aside><div class="line"><h2>Agent workflow</h2><small class="pill" id="state">Ready</small></div>
+<ol id="steps">
+<li><b>01</b><div><strong>Collector</strong><p>Reads your source and records its origin.</p></div></li>
+<li><b>02</b><div><strong>Researcher</strong><p>Ranks relevant passages and statistics.</p></div></li>
+<li><b>03</b><div><strong>Evaluator</strong><p>Checks source IDs and removes duplicates.</p></div></li>
+<li><b>04</b><div><strong>Report writer</strong><p>Prepares a draft with evidence and limits.</p></div></li>
+</ol>
+<div class="foot"><b>MCP</b> Four tools connected in-process</div></aside>
+</div>
+<div role="alert" id="error" hidden></div>
+<article hidden id="output">
+<div class="line"><div class="eyebrow">LIMBIRD RESEARCH &nbsp; / &nbsp; WORKING DRAFT</div>
+<div class="actions"><button id="md">Markdown</button><button id="json">Audit JSON</button><button id="print">Print / PDF</button></div></div>
+<h2 id="title"></h2><p class="meta" id="meta"></p>
+<div id="summary"></div>
+<h3>Retained evidence</h3>
+<div id="evidence"></div>
+<h3>Method and limitations</h3>
+<p id="coverage"></p><ul id="limits"></ul>
+<p class="meta" id="checksum"></p>
+</article>
+<footer>Review the original sources before using any findings in a paper.</footer>
+</main></body></html>
